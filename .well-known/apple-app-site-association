@@ -1,0 +1,12 @@
+{
+  "applinks": {
+    "details": [
+      {
+        "appIDs": ["7WGZ58D7W8.com.hassnex.bigword"],
+        "components": [
+          { "/": "/bigword-puzzle/*", "comment": "Puzzles shared from BigWord. The puzzle is after '#'." }
+        ]
+      }
+    ]
+  }
+}

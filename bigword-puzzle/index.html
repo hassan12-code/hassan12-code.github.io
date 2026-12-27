@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>A word search made for you · BigWord</title>
+<meta name="description" content="Someone made you a large-print word search puzzle. Play it free in BigWord on iPhone and iPad.">
+<meta name="robots" content="noindex">
+<meta name="apple-itunes-app" content="app-id=6818606625">
+<meta name="theme-color" content="#FFF1D6">
+<!-- Link previews (Messages, WhatsApp, Facebook, email). The puzzle itself is in the part of the
+     link after '#', which browsers never send to any server, so previews stay generic. -->
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="BigWord">
+<meta property="og:title" content="💌 A word search made just for you">
+<meta property="og:description" content="Big, clear letters. Tap to play it free in BigWord on iPhone and iPad.">
+<meta property="og:image" content="https://hassan12-code.github.io/bigword-puzzle/card.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="The BigWord app icon with the words: A word search made just for you">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="apple-touch-icon" href="icon-180.png">
+<link rel="icon" type="image/png" href="icon-180.png">
+<style>
+  :root { --bg: #FFF6E3; --ink: #1F2A44; --soft: #5E5446; --accent: #D9622B; --card: #FFFFFF; }
+  @media (prefers-color-scheme: dark) {
+    :root { --bg: #17181D; --ink: #F4EFE6; --soft: #C9C0B2; --accent: #F08A4B; --card: #24262E; }
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--bg); color: var(--ink); text-align: center;
+         font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+         padding: max(24px, env(safe-area-inset-top)) 20px max(32px, env(safe-area-inset-bottom)); }
+  main { max-width: 560px; margin: 0 auto; }
+  .icon { width: 112px; height: 112px; border-radius: 26px; box-shadow: 0 8px 24px rgba(0,0,0,.18); margin-top: 8px; }
+  h1 { font-size: 34px; line-height: 1.2; margin: 20px 0 8px; }
+  .lead { font-size: 21px; line-height: 1.45; color: var(--soft); margin: 0 0 18px; }
+  .words { display: flex; flex-wrap: wrap; gap: 10px; justify-content: center; margin: 4px 0 22px; padding: 0; list-style: none; }
+  .words li { background: var(--card); border-radius: 14px; padding: 10px 14px; font-size: 21px; font-weight: 800;
+              letter-spacing: 1px; box-shadow: 0 2px 6px rgba(0,0,0,.08); }
+  a.btn { display: block; margin: 14px auto; padding: 20px 18px; border-radius: 20px; font-size: 23px; font-weight: 800;
+          text-decoration: none; min-height: 64px; }
+  a.btn:focus-visible { outline: 4px solid var(--accent); outline-offset: 3px; }
+  .get { background: var(--accent); color: #fff; }
+  .open { background: var(--card); color: var(--ink); border: 3px solid var(--accent); }
+  .steps { text-align: left; font-size: 19px; line-height: 1.5; color: var(--soft); background: var(--card);
+           border-radius: 18px; padding: 16px 20px 16px 44px; margin: 22px 0; }
+  .note { font-size: 16px; line-height: 1.45; color: var(--soft); margin-top: 22px; }
+  [hidden] { display: none !important; }
+</style>
+</head>
+<body>
+<main>
+  <img class="icon" src="icon-180.png" alt="BigWord app icon" width="112" height="112">
+  <h1 id="title">A word search made just for you</h1>
+  <p class="lead" id="lead">Someone made you a large-print word search puzzle in BigWord.</p>
+  <ul class="words" id="words" aria-label="Words in this puzzle" hidden></ul>
+
+  <!-- iPhone and iPad -->
+  <section id="apple">
+    <a class="btn get" id="get" href="https://apps.apple.com/app/apple-store/id6818606625?pt=128135704&amp;ct=shared_puzzle&amp;mt=8">Get BigWord free</a>
+    <a class="btn open" id="open" href="#">I have BigWord: open the puzzle</a>
+    <ol class="steps">
+      <li>Get BigWord free from the App Store.</li>
+      <li>Go back to the message and tap the puzzle link again.</li>
+      <li>Your puzzle opens, ready to play.</li>
+    </ol>
+  </section>
+
+  <!-- Android and computers -->
+  <section id="other" hidden>
+    <p class="lead">BigWord is an iPhone and iPad app. Open this link on an iPhone or iPad to play the puzzle,
+      or send it to yourself there.</p>
+    <a class="btn get" href="https://apps.apple.com/app/apple-store/id6818606625?pt=128135704&amp;ct=shared_puzzle&amp;mt=8">See BigWord on the App Store</a>
+  </section>
+
+  <p class="note">BigWord is a relaxing word search with big, clear letters: 2,000 free puzzles and a new one every day.
+    The words of this puzzle are inside the link itself and are never sent to any server.</p>
+</main>
+<script>
+  (function () {
+    var hash = location.hash.slice(1);
+    var token = (hash.match(/(?:^|&)p=([A-Za-z0-9_-]+)/) || [])[1];
+    var ua = navigator.userAgent;
+    // iPadOS reports itself as a Mac, so also check for touch.
+    var apple = /iPhone|iPad|iPod/.test(ua) || (/Macintosh/.test(ua) && navigator.maxTouchPoints > 1);
+    if (!apple) {
+      document.getElementById('apple').hidden = true;
+      document.getElementById('other').hidden = false;
+    }
+    var open = document.getElementById('open');
+    if (!token) { open.hidden = true; return; }
+    // The app's own link: works even when the page was opened in Safari directly.
+    open.href = 'bigword:///puzzle?p=' + token;
+    try {
+      var b64 = token.replace(/-/g, '+').replace(/_/g, '/');
+      while (b64.length % 4) b64 += '=';
+      var bytes = atob(b64), arr = new Uint8Array(bytes.length);
+      for (var i = 0; i < bytes.length; i++) arr[i] = bytes.charCodeAt(i);
+      var data = JSON.parse(new TextDecoder().decode(arr));
+      if (typeof data.t === 'string' && data.t.trim()) {
+        document.getElementById('title').textContent = '💌 ' + data.t.trim().slice(0, 40);
+        document.title = data.t.trim().slice(0, 40) + ' · A BigWord puzzle';
+      }
+      if (Array.isArray(data.w) && data.w.length) {
+        document.getElementById('lead').textContent = 'A large-print word search made just for you. Find these words:';
+        var list = document.getElementById('words');
+        data.w.slice(0, 15).forEach(function (w) {
+          if (typeof w !== 'string') return;
+          var li = document.createElement('li');
+          li.textContent = w.toUpperCase().replace(/[^A-Z]/g, '');
+          list.appendChild(li);
+        });
+        list.hidden = false;
+      }
+    } catch (e) { /* An incomplete link still shows the page and the App Store button. */ }
+  })();
+</script>
+</body>
+</html>
